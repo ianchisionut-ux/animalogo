@@ -9,7 +9,7 @@ Aplicație educativă în română pentru desktop, telefon și tabletă, cu 36 d
 - Răspunsul corect produce feedback sonor și steluțe animate.
 - Ecranele de joc nu conțin instrucțiuni, saluturi sau încurajări scrise adresate copilului. Feedbackul vizibil folosește simboluri și animații; numele animalelor, onomatopeele și comenzile pentru adult sunt păstrate.
 - Jocul trece automat la runda următoare după 1,4 secunde. Nu există buton „Mai departe”.
-- Aventurile amestecă implicit cele patru tipuri de joc, fără două jocuri identice consecutive. Prima rundă respectă jocul ales; adultul poate dezactiva amestecarea. Pozițiile elementelor din runde sunt aleatorii. Cardurile de pe prima pagină au ordine fixă: Sunete, Habitate, Hrană, Repetare.
+- Fiecare sesiune păstrează jocul ales. Animalele și pozițiile răspunsurilor se amestecă între runde. Cele 11 jocuri au trei pagini fixe, câte cel mult patru carduri, fără scroll pe telefon.
 - Butonul „Oprește” este activ numai când se redă audio și oprește atât înregistrările, cât și semnalele sonore.
 - Jocurile, ecranul principal și progresul se adaptează la înălțimea ecranului. Catalogul animalelor poate fi derulat.
 - Panoul adultului este împărțit în taburi pentru setări, sunete și progres.
@@ -40,6 +40,7 @@ Importul de modele audio acceptă maximum 15 MB / 60 secunde. Înregistrarea mod
 ```sh
 node tests/layout.cjs
 npm test
+npm run test:anagrams
 ```
 
 Testele de browser folosesc Playwright și Google Chrome instalat pe PC. Rulează `npm install` înaintea testelor pe un alt calculator. Sunt verificate dimensiunile 320×568, 360×640, 390×844, 412×915, 768×1024, 1366×768 și 844×390, feedbackul, trasarea, avansarea automată și salvarea progresului.
@@ -51,3 +52,17 @@ Proiect Vercel: `animalogo`, în echipa `pmcustoms`. Repository: `ianchisionut-u
 Ilustrațiile și sigla provin din prima versiune AnimaLogo: sigla furnizată de utilizator și ilustrații generate pentru proiect.
 
 Tema ilustrată comună tuturor ecranelor este în `public/theme.css`. Fundalul, bannerul cu vulpița și pictogramele jocurilor au fost generate pentru această aplicație; detaliile sunt în `public/visual-credits.txt`. Navigarea folosește SVG, iar textul și comenzile rămân elemente HTML accesibile.
+
+## Anagrame și litere
+
+Pagina 3 din Jocuri include Anagrame (ordonarea literelor), Litere lipsă și Anagrame audio (pronunție română inclusă). Se poate apăsa sau trage o literă; tastatura fizică și Backspace sunt suportate. Diacriticele sunt păstrate, iar literele repetate au piese separate.
+
+Adult → Jocuri → Dificultate anagrame:
+
+1. Model vizibil, cuvinte de 3–4 litere, fără piese suplimentare.
+2. Cuvinte de 4–5 litere, fără model sau piese suplimentare.
+3. Cuvinte de 5–7 litere și o piesă suplimentară.
+4. Cuvinte de 6–9 litere și două piese suplimentare.
+5. Cuvinte de cel puțin 8 litere și patru piese suplimentare.
+
+Grupele de animale sunt păstrate; dacă nu există un cuvânt în interval se aleg lungimile cele mai apropiate. Nivelul rămâne fix în sesiune și este salvat în progres. Primele două niveluri resping imediat o literă greșită; celelalte verifică întregul cuvânt. ✦ completează o literă (rundă asistată), ↶ retrage o piesă, ↺ golește piesele introduse. Literele fixe din Litere lipsă nu se șterg. Nu există limită de timp.

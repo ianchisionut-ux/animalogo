@@ -1,0 +1,95 @@
+/* Letter adventures share the app's illustrated pastel surfaces. */
+.tile-anagram { --card-ink:#e9a22b; background:linear-gradient(135deg,#fff3d8,#fffdf7); }
+.tile-missing { --card-ink:#9470d3; background:linear-gradient(135deg,#f0eaff,#fefcff); }
+.tile-audioAnagram { --card-ink:#269ccc; background:linear-gradient(135deg,#e6f7ff,#faffff); }
+.tile-anagram .tile-icon,.tile-missing .tile-icon,.tile-audioAnagram .tile-icon { background:none; display:flex; align-items:center; justify-content:center; font-size:31px; font-weight:900; color:var(--card-ink); letter-spacing:-2px; text-shadow:0 3px white; }
+.tile-audioAnagram .tile-icon { background:url('adventure-icons.webp') 0 0 / 200% 200% no-repeat; font-size:0; }
+.word-adventures .game-tile:last-child { grid-column:1 / -1; width:calc(50% - 8px); justify-self:center; }
+.word-screen { gap:9px; }
+.word-screen .page-heading h1 { font-size:clamp(23px,3vw,30px); }
+.word-game { flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; width:100%; }
+.word-clue { display:flex; align-items:center; justify-content:center; gap:18px; flex:none; }
+.word-picture { background-image:url('animals.jpg'); background-size:600% 600%; background-position:calc(var(--x)*20%) calc(var(--y)*20%); width:clamp(72px,17dvh,140px); height:clamp(72px,17dvh,140px); border:3px solid white; border-radius:24px; box-shadow:0 4px 10px #3465821a; display:grid; place-items:center; }
+.word-picture.concealed { background:linear-gradient(135deg,#e0f4ff,#e9e1ff); font-size:54px; color:#6b86bc; }
+.word-clue-controls { display:grid; grid-template-columns:auto 44px; align-items:center; gap:8px; }
+.word-level { grid-column:1 / -1; color:#e6a928; font-size:17px; letter-spacing:3px; line-height:1; text-align:center; }
+.word-level > span { color:#97b2cc; }
+.word-clue-controls button { min-height:44px; padding:8px 12px; }
+.word-clue-controls #word-hint { font-size:25px; padding:4px; }
+.word-model { font-size:clamp(22px,5vw,32px); font-weight:900; letter-spacing:5px; line-height:1.1; color:#51769c; text-align:center; max-width:100%; overflow-wrap:anywhere; }
+.word-slots,.letter-bank { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-content:center; width:100%; max-width:740px; flex:none; }
+.letter-slot,.letter-tile { flex:none; width:49px; height:52px; min-height:0; padding:0; border:2px solid white; border-radius:13px; display:grid; place-items:center; font-size:28px; line-height:1; font-weight:900; font-family:'Trebuchet MS',Arial,sans-serif; touch-action:none; user-select:none; }
+.letter-slot { background:#edf4fa; color:#16446b; border-color:#cedfec; box-shadow:inset 0 -3px #d7e5ef; }
+.letter-slot.active { border-color:#39b7e1; background:#e5f8ff; outline:2px solid #9be2f955; }
+.letter-slot > span { color:#8fb2c9; }
+.letter-slot.fixed { color:#657b94; background:#e3eaf0; opacity:1; }
+.letter-slot.incorrect { border-color:#edaf89; background:#fff1e9; }
+.letter-slot.solved { background:#dbf5d9; border-color:#7aca8a; opacity:1; }
+.letter-tile { color:#20527a; background:linear-gradient(#fffdf2,#ffe7a9); box-shadow:0 4px 0 #e8cc85,0 6px 10px #8a804c19; cursor:grab; }
+.letter-tile:nth-child(3n+2) { background:linear-gradient(#f5f0ff,#e4d7ff); box-shadow:0 4px 0 #cbb9e9,0 6px 10px #71608b19; }
+.letter-tile:nth-child(3n) { background:linear-gradient(#f1fcff,#c7effa); box-shadow:0 4px 0 #a1d4e5,0 6px 10px #527c8c19; }
+.letter-tile:disabled { opacity:.3; box-shadow:none; cursor:default; }
+.letter-tile.dragging { transform:scale(1.1); outline:3px solid #5dbfe6; }
+.letter-tile:focus-visible,.letter-slot:focus-visible { outline:3px solid #1781b4; outline-offset:2px; }
+.word-tools { display:flex; gap:12px; flex:none; padding-top:4px; }
+.word-tools button { min-width:52px; min-height:38px; font-size:25px; padding:3px 13px; }
+.word-tools button:disabled,#word-hint:disabled { opacity:.4; }
+@media (max-width:760px) and (orientation:portrait) {
+  .word-game { gap:11px; }
+  .letter-slot,.letter-tile { width:43px; height:46px; font-size:25px; border-radius:11px; }
+  .word-slots,.letter-bank { gap:7px; }
+  main[data-view='home'] .tile-anagram .tile-icon,main[data-view='home'] .tile-missing .tile-icon { font-size:30px; }
+  .word-adventures .game-tile:last-child { width:calc(50% - 6px); }
+}
+@media (max-height:680px) and (orientation:portrait) {
+  .word-screen { gap:7px; }
+  .word-game { gap:8px; }
+  .word-picture { width:60px; height:60px; border-radius:16px; }
+  .word-picture.concealed { font-size:36px; }
+  .word-level { font-size:13px; letter-spacing:2px; }
+  .word-clue-controls { gap:5px; }
+  .word-clue-controls button { min-height:37px; padding:5px 9px; font-size:13px; }
+  .word-model { font-size:24px; letter-spacing:4px; }
+  .letter-slot,.letter-tile { width:40px; height:40px; font-size:23px; border-radius:10px; }
+  .word-slots,.letter-bank { gap:6px; }
+  .word-tools button { min-height:32px; min-width:46px; font-size:22px; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .word-game { display:grid; grid-template-columns:130px minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; align-content:center; gap:6px 14px; }
+  .word-clue { grid-column:1; grid-row:1 / 3; flex-direction:column; gap:5px; }
+  .word-picture { width:64px; height:64px; border-radius:16px; }
+  .word-picture.concealed { font-size:36px; }
+  .word-clue-controls { gap:4px; grid-template-columns:auto 32px; }
+  .word-clue-controls button { padding:4px 7px; min-height:32px; font-size:12px; }
+  .word-clue-controls #word-hint { font-size:22px; }
+  .word-level { font-size:11px; letter-spacing:2px; }
+  .word-model { grid-column:1; grid-row:3; font-size:16px; letter-spacing:2px; }
+  .word-slots { grid-column:2; grid-row:1; }
+  .letter-bank { grid-column:2; grid-row:2; }
+  .word-tools { grid-column:2; grid-row:3; justify-self:center; padding:0; }
+  .word-tools button { min-width:45px; min-height:30px; font-size:21px; }
+  .letter-slot,.letter-tile { width:38px; height:36px; font-size:22px; border-radius:9px; }
+  .word-slots,.letter-bank { gap:5px; }
+  .word-screen .feedback { min-height:24px; padding-right:0; }
+  .word-adventures .game-tile:last-child { grid-column:auto; width:100%; }
+}
+@media (prefers-reduced-motion:reduce) { .letter-tile.dragging { transform:none; } }
+.adult-settings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 12px; }
+.setting-field { min-width:0; }
+.setting-field select { max-width:100%; }
+@media (max-height:600px) and (orientation:portrait) {
+  .word-screen { gap:5px; }
+  .word-game { gap:6px; }
+  .word-picture { width:48px; height:48px; border-radius:13px; }
+  .word-slots,.letter-bank { gap:5px; }
+  .letter-slot,.letter-tile { width:36px; height:36px; font-size:22px; }
+  .word-tools { padding:0; }
+  .word-tools button { height:30px; min-height:30px; line-height:1; padding:0 10px; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .adult-settings-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+  .adult-settings-grid label { font-size:11px; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .word-picture { width:52px; height:52px; }
+}

@@ -4,6 +4,7 @@ const ANIMAL_GROUPS={d:['🚜','Domestice'],s:['🌳','Sălbatice'],i:['🐝','I
 let adventurePage=0,sequenceEpoch=0;
 function changeAdventures(page){adventurePage=page;goHome();}
 function renderExtraGame(){
+  if(WORD_MODES.includes(session.mode)){renderAnagram();return;}
   if(session.mode==='memory')renderMemory();
   else if(session.mode==='shadow')renderShadow();
   else if(session.mode==='sequence')renderSequence();

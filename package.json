@@ -6,8 +6,13 @@
   "scripts": {
     "dev": "node scripts/serve.cjs",
     "build": "node scripts/build.cjs",
-    "test": "node tests/app.cjs"
+    "test": "node tests/app.cjs",
+    "test:anagrams": "node tests/anagrams.cjs"
   },
-  "engines": { "node": ">=22" },
-  "devDependencies": { "playwright": "1.64.1" }
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
 }
