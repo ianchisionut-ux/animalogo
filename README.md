@@ -55,14 +55,16 @@ Tema ilustrată comună tuturor ecranelor este în `public/theme.css`. Fundalul,
 
 ## Anagrame și litere
 
-Pagina 3 din Jocuri include Anagrame (ordonarea literelor), Litere lipsă și Anagrame audio (pronunție română inclusă). Se poate apăsa sau trage o literă; tastatura fizică și Backspace sunt suportate. Diacriticele sunt păstrate, iar literele repetate au piese separate.
+Pagina 3 din Jocuri include Anagrame (ordonarea literelor), Litere lipsă și Anagrame audio (pronunție română inclusă). Se poate apăsa sau trage o literă; tastatura fizică și Backspace sunt suportate. Diacriticele sunt păstrate, iar literele repetate au piese separate. Niciun nivel nu afișează modelul cuvântului sau o imagine sugestivă a animalului, inclusiv după folosirea indiciului ori încheierea rundei.
 
 Adult → Jocuri → Dificultate anagrame:
 
-1. Model vizibil, cuvinte de 3–4 litere, fără piese suplimentare.
-2. Cuvinte de 4–5 litere, fără model sau piese suplimentare.
+1. Cuvinte de 3–4 litere; anagramele complete nu au piese suplimentare.
+2. Cuvinte de 4–5 litere; anagramele complete nu au piese suplimentare.
 3. Cuvinte de 5–7 litere și o piesă suplimentară.
 4. Cuvinte de 6–9 litere și două piese suplimentare.
 5. Cuvinte de cel puțin 8 litere și patru piese suplimentare.
 
 Grupele de animale sunt păstrate; dacă nu există un cuvânt în interval se aleg lungimile cele mai apropiate. Nivelul rămâne fix în sesiune și este salvat în progres. Primele două niveluri resping imediat o literă greșită; celelalte verifică întregul cuvânt. ✦ completează o literă (rundă asistată), ↶ retrage o piesă, ↺ golește piesele introduse. Literele fixe din Litere lipsă nu se șterg. Nu există limită de timp.
+
+În Litere lipsă există întotdeauna minimum două litere greșite distincte în plus față de literele necesare. Astfel rămân cel puțin trei opțiuni distincte inclusiv pentru ultima literă lipsă, la orice nivel.

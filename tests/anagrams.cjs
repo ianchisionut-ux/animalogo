@@ -27,6 +27,45 @@ async function main(){
   };
   try{
     await page.goto(base);await page.evaluate(()=>AudioLibrary.ready);
+    for(const mode of modes)for(let level=1;level<=5;level++){
+      await force(mode,'vaca',level);
+      const spoilers=await page.evaluate(()=>{const game=document.querySelector('.word-game'),name=session.target.name.normalize('NFC').toLocaleUpperCase('ro-RO');return {visual:game.querySelector('.word-model,.word-picture,img')!==null,attributes:[game,...game.querySelectorAll('*')].flatMap(e=>['aria-label','title','alt'].map(k=>e.getAttribute(k)||'')).some(value=>value.normalize('NFC').toLocaleUpperCase('ro-RO').includes(name)),background:[game,...game.querySelectorAll('*')].some(e=>getComputedStyle(e).backgroundImage.includes('animals.jpg'))};});
+      check(!spoilers.visual&&!spoilers.attributes&&!spoilers.background,mode+' level '+level+' starts without a solved model, animal photo or accessible answer');
+    }
+    for(const mode of modes){
+      await force(mode,'vaca',2);await page.locator('#word-hint').click();
+      check(await page.locator('.word-game .word-picture,.word-game img,.word-game .word-model').count()===0,'Letter hint does not reveal an animal image or model: '+mode);
+      await solve();
+      check(await page.evaluate(()=>session.done)&&await page.locator('.word-game .word-picture,.word-game img').count()===0,'Completed word does not add an animal image: '+mode);
+    }
+    const missingChoices=await page.evaluate(()=>{
+      const failures=[];let cases=0,states=0;settings.group='all';settings.muted=true;
+      for(const animal of ANIMALS)for(let level=1;level<=5;level++){
+        settings.wordLevel=level;start('missing');session.target=animal;renderAnagram();cases++;
+        while(true){
+          const holes=session.letters.map((_,i)=>i).filter(i=>!session.fixedSlots.includes(i)&&session.placed[i]===null),bank=session.letterTiles.filter(t=>!session.placed.includes(t.id));
+          states++;const distinct=new Set(bank.map(t=>t.letter));
+          if(distinct.size<3)failures.push(animal.id+' level '+level+' has '+distinct.size+' choices with '+holes.length+' holes');
+          const counts={};for(const i of holes)counts[session.letters[i]]=(counts[session.letters[i]]||0)+1;
+          for(const [letter,count]of Object.entries(counts))if(bank.filter(t=>t.letter===letter).length<count)failures.push(animal.id+' level '+level+' lacks '+letter+' tiles');
+          if(holes.length<=1)break;
+          const index=holes[0],tile=bank.find(t=>t.letter===session.letters[index]);if(!tile)break;session.activeSlot=index;pickLetter(tile.id);
+        }
+      }
+      return {cases,states,failures};
+    });
+    check(missingChoices.cases===180&&missingChoices.states>180&&missingChoices.failures.length===0,'All 36 animals × 5 levels retain at least three distinct options and enough correct tiles through the final missing-letter choice: '+JSON.stringify(missingChoices.failures));
+    await force('missing','vaca',1);
+    const singleHole=await page.evaluate(()=>({holes:session.letters.map((_,i)=>i).filter(i=>!session.fixedSlots.includes(i)),bank:session.letterTiles.map(t=>({id:t.id,letter:t.letter})),active:session.activeSlot}));
+    check(singleHole.holes.length===1&&new Set(singleHole.bank.map(t=>t.letter)).size>=3,'Simple missing-letter round offers alternatives for its single gap');
+    const wrongId=await page.evaluate(()=>session.letterTiles.find(t=>t.letter!==session.letters[session.activeSlot]).id);
+    await page.evaluate(()=>{window.lastAudioCue=null;});await page.locator('[data-letter="'+wrongId+'"]').click();
+    check(await page.evaluate(before=>lastAudioCue==='wrong'&&!session.done&&session.placed.every(id=>id===null)&&JSON.stringify(session.letterTiles)===JSON.stringify(before),singleHole.bank),'Wrong alternative plays error feedback and retains all single-gap choices');
+    await page.waitForTimeout(420);
+    const correctId=await page.evaluate(()=>session.letterTiles.find(t=>t.letter===session.letters[session.activeSlot]).id);await page.locator('[data-letter="'+correctId+'"]').click();
+    check(await page.evaluate(()=>session.done&&session.correct===1&&session.first===0),'Correct single-gap choice completes after an incorrect alternative');
+    await page.waitForFunction(()=>session&&session.round===1);
+    check(await page.evaluate(()=>session.mode==='missing'),'Single-gap completion automatically advances within missing-letter mode');
     const pools=await page.evaluate(()=>{const result=[];for(const mode of ['anagram','missing','audioAnagram'])for(let level=1;level<=5;level++)for(const group of ['all','d','s','i']){const p=wordPool(mode,level,group);result.push({mode,level,group,count:p.length,valid:p.every(a=>ANIMALS.includes(a)&&(group==='all'||a.group===group))});}return result;});
     check(pools.length===60&&pools.every(p=>p.count>0&&p.valid),'Every word mode, level and animal group has an eligible pool');
     for(const id of ['gasca','tantar','cocos','ciocanitoare']){
