@@ -42,6 +42,7 @@ node tests/layout.cjs
 npm test
 npm run test:anagrams
 npm run test:sentences
+npm run test:advanced
 ```
 
 Testele de browser folosesc Playwright și Google Chrome instalat pe PC. Rulează `npm install` înaintea testelor pe un alt calculator. Sunt verificate dimensiunile 320×568, 360×640, 390×844, 412×915, 768×1024, 1366×768 și 844×390, feedbackul, trasarea, avansarea automată și salvarea progresului.
@@ -72,10 +73,11 @@ Grupele de animale sunt păstrate; dacă nu există un cuvânt în interval se a
 
 ## Propoziții
 
-Pe pagina 3 din Jocuri, al patrulea card, Propoziții, deschide două variante:
+Pe pagina 3 din Jocuri, al patrulea card, Propoziții, deschide jocurile de lucru cu enunțuri:
 
 - Ordinea cuvintelor: ordonarea pieselor pentru a construi un enunț.
 - Cuvinte lipsă: alegerea și potrivirea cuvintelor în spațiile libere ale enunțului.
+- Limbaj avansat: acces la corectare, înțelegerea sensului și ordonarea poveștilor.
 
 Adult → Jocuri → Nivel propoziții controlează cinci niveluri independente de dificultatea anagramelor:
 
@@ -90,3 +92,17 @@ Baza include 45 de enunțuri în română, câte trei pentru fiecare grupă de a
 Piesele pot fi apăsate sau trase la poziția dorită. ↶ retrage ultima piesă, ↺ golește răspunsul introdus, iar ✦ oferă un indiciu și marchează runda ca asistată. În Cuvinte lipsă, cuvintele fixe rămân pe loc. Banca arată cel mult șase cuvinte pe pagină și are navigare proprie, astfel încât ecranul jocului să încapă pe mobil fără scroll.
 
 Tipul jocului și nivelul rămân aceleași în toată sesiunea și sunt salvate în progres. Repetarea sesiunii păstrează tipul și nivelul acesteia. Feedbackul folosește sunete și animații, iar răspunsul corect trece automat la următoarea rundă.
+
+## Limbaj avansat
+
+Acces: pagina 3 din Jocuri → Propoziții → Limbaj avansat. Baza include 65 de exerciții originale în română: 25 pentru Corectare, 25 pentru Sensul potrivit și 15 pentru Firul poveștii. Exercițiile sunt incluse în aplicație și nu necesită instalări suplimentare pe dispozitiv.
+
+Adult → Jocuri → Nivel limbaj avansat alege cinci niveluri independente de anagrame și propoziții:
+
+- Corectare: identificarea cuvântului greșit și alegerea formei corecte dintre alternative. Nivelurile 1–5 au, respectiv, 1, 1, 2, 2 și 3 greșeli de acord sau conjugare.
+- Sensul potrivit: alegerea răspunsului susținut de context, de la informații concrete la cauză, contrast și inferențe. Primele trei niveluri oferă trei opțiuni; nivelul 4 oferă patru, iar nivelul 5 oferă cinci.
+- Firul poveștii: ordonarea unor enunțuri legate prin cauză și succesiune. Nivelurile 1–5 au, respectiv, 3, 3, 4, 4 și 5 pași, plus două enunțuri greșite care rămân alternative până la ultima alegere.
+
+În Firul poveștii, pozițiile cronologiei sunt numerotate, iar textul pasului selectat este revăzut separat, câte un enunț odată. Piesele pot fi apăsate sau trase; ↶ retrage ultima piesă, iar ↺ golește ordinea introdusă. Banca arată două enunțuri pe pagină; ultima pagină se suprapune atunci când este necesar pentru a păstra cel puțin două variante active la vedere pe durata rundei.
+
+Nu se afișează o propoziție-model rezolvată sau o fotografie sugestivă. Tipul jocului și nivelul avansat rămân fixe în sesiune, sunt salvate în progres și sunt păstrate la repetarea sesiunii. Răspunsurile au feedback sonor și animat, iar runda corectă avansează automat în același joc.

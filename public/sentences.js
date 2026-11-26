@@ -10,7 +10,7 @@ const SENTENCE_LEVELS=[
 function sentencePool(level,group=settings.group){return SENTENCE_DATA.filter(s=>s.level===level&&(group==='all'||s.group===group));}
 function showSentenceGames(){
   session=null;setView('home');app.className='sentence-menu';
-  app.innerHTML=`<div class="back-row"><button class="round" onclick="goHome()" aria-label="Înapoi la jocuri">‹</button></div>`+heading('Propoziții','')+`<section class="games">${tile('sentence','▤','Ordinea cuvintelor','#dff4ee')}${tile('sentenceMissing','…','Cuvinte lipsă','#efe5ff')}</section>`;
+  app.innerHTML=`<div class="back-row"><button class="round" onclick="goHome()" aria-label="Înapoi la jocuri">‹</button></div>`+heading('Propoziții','')+`<section class="games">${tile('sentence','▤','Ordinea cuvintelor','#dff4ee')}${tile('sentenceMissing','…','Cuvinte lipsă','#efe5ff')}${tile('advanced','≡','Limbaj avansat','#e9e2ff')}</section>`;
 }
 function nextSentenceRound(){
   const list=sentencePool(session.sentenceLevel),used=session.sentenceUsed||[];

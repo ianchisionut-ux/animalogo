@@ -8,7 +8,8 @@
     "build": "node scripts/build.cjs",
     "test": "node tests/app.cjs",
     "test:anagrams": "node tests/anagrams.cjs",
-    "test:sentences": "node tests/sentences.cjs"
+    "test:sentences": "node tests/sentences.cjs",
+    "test:advanced": "node tests/advanced.cjs"
   },
   "engines": {
     "node": ">=22"
