@@ -7,7 +7,8 @@
     "dev": "node scripts/serve.cjs",
     "build": "node scripts/build.cjs",
     "test": "node tests/app.cjs",
-    "test:anagrams": "node tests/anagrams.cjs"
+    "test:anagrams": "node tests/anagrams.cjs",
+    "test:sentences": "node tests/sentences.cjs"
   },
   "engines": {
     "node": ">=22"

@@ -101,4 +101,4 @@ document.addEventListener('keydown',e=>{
   const tile=session.letterTiles.find(t=>t.letter===letter&&!session.placed.includes(t.id));if(tile){e.preventDefault();pickLetter(tile.id);}
 });
 
-function replaySession(mode,level){if(level){settings.wordLevel=level;save('settings',settings);}start(mode);}
+function replaySession(mode,level,sentenceLevel=0){if(sentenceLevel){settings.sentenceLevel=sentenceLevel;save('settings',settings);}if(level){settings.wordLevel=level;save('settings',settings);}start(mode);}
