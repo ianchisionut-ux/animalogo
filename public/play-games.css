@@ -1,0 +1,101 @@
+/* Fresh interaction surfaces: direct sorting and a large percussion pad. */
+.tile-wordSearch { --card-ink:#1ca3c8; background:linear-gradient(135deg,#dff8ff,#fcfeff); }
+.tile-baskets { --card-ink:#31aa78; background:linear-gradient(135deg,#e1f8e9,#fcfffd); }
+.tile-syllableDrum { --card-ink:#e8a12c; background:linear-gradient(135deg,#fff1d2,#fffdf8); }
+.tile-wordSearch .tile-icon,.tile-baskets .tile-icon,.tile-syllableDrum .tile-icon { background:none; display:grid; place-items:center; font-size:55px; font-weight:900; color:var(--card-ink); text-shadow:0 3px white; }
+.play-adventures > :last-child { grid-column:1 / -1; width:calc(50% - 8px); justify-self:center; }
+.play-level-select { min-width:0; max-width:130px; width:130px; min-height:34px; border:2px solid white; border-radius:20px; background:#e9f6fc; padding:4px 8px; color:#215778; font-size:12px; font-weight:bold; }
+.play-level-badge { flex:none; text-align:center; font-size:15px; line-height:1; letter-spacing:3px; color:#e7ac31; }
+.play-level-badge > span { color:#97b2cc; }
+.sorting-screen,.drum-screen { gap:8px; }
+.sorting-game,.drum-game { flex:1; min-height:0; width:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:15px; }
+.sorting-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; width:100%; max-width:700px; min-height:76px; flex:none; align-items:stretch; }
+.sorting-card { padding:14px 12px; border:3px solid white; border-radius:21px; background:linear-gradient(#fffdf3,#ffe8aa); color:#1b4e74; box-shadow:0 4px 0 #e1cc91; min-width:0; font-size:20px; line-height:1.2; font-weight:bold; overflow-wrap:anywhere; touch-action:none; user-select:none; cursor:grab; }
+.sorting-card:nth-child(3n+2) { background:linear-gradient(#f6f0ff,#e7d9ff); box-shadow:0 4px 0 #cbb9e7; }
+.sorting-card:nth-child(3n) { background:linear-gradient(#edfbff,#cdf1fb); box-shadow:0 4px 0 #addae6; }
+.sorting-card.selected { border-color:#38b0d7; }
+.sorting-card.dragging { outline:3px solid #68c0df; transform:scale(1.03); }
+.sorting-finished { grid-column:1 / -1; align-self:center; text-align:center; color:#36ab7a; font-size:40px; }
+.sorting-pagination { display:flex; justify-content:center; align-items:center; gap:16px; height:30px; flex:none; font-size:12px; color:#7e9ab3; }
+.sorting-pagination button { min-height:30px; height:30px; width:40px; padding:0; font-size:24px; }
+.sorting-bins { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; width:100%; max-width:740px; min-height:150px; flex:none; }
+.sorting-bin { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; border:3px solid white; border-radius:24px; padding:12px 8px; min-width:0; background:linear-gradient(#effbf2,#d7f0df); color:#285f58; }
+.sorting-bin:nth-child(2) { background:linear-gradient(#f1f8ff,#d6eafa); color:#2b6284; }
+.sorting-bin:nth-child(3) { background:linear-gradient(#f8f2ff,#e9ddf9); color:#6d5790; }
+.sorting-bin strong { font-size:17px; line-height:1.15; overflow-wrap:anywhere; }
+.basket-art { border:3px solid currentColor; border-top:0; border-radius:4px 4px 24px 24px; width:64px; height:42px; display:grid; place-items:center; font-size:26px; font-weight:bold; background:#ffffff66; box-shadow:inset 0 -7px #ffffff44; }
+.basket-last { font-size:12px; min-height:15px; line-height:1.15; overflow-wrap:anywhere; }
+.sorting-bin.drop-hover { outline:4px solid #76cdb5; transform:translateY(-3px); }
+.drum-audio { display:flex; align-items:center; justify-content:center; gap:18px; flex:none; }
+.drum-clips { display:flex; gap:9px; color:#96b9d1; font-size:23px; }
+.drum-clips .hearing { color:#eaa52b; transform:scale(1.25); }
+.drum-pad { width:clamp(125px,25dvh,210px); height:clamp(125px,25dvh,210px); border-radius:50%; border:8px solid white; outline:3px solid #7acdea; background:radial-gradient(circle at 35% 30%,#e0f9ff,#80d9ee 60%,#53bcd8); color:#329fbe; box-shadow:0 9px 0 #3f9fbd,0 16px 25px #187f9828,inset 0 0 0 7px #ffffff70; font-size:55px; padding:0; flex:none; touch-action:manipulation; }
+.drum-pad:disabled { opacity:.5; }
+.drum-beats { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; height:55px; flex:none; }
+.drum-count { font-size:27px; font-weight:bold; color:#2a81a6; }
+.drum-beat-dots { font-size:14px; letter-spacing:4px; color:#dfab32; min-height:16px; }
+.drum-tools { display:flex; gap:12px; flex:none; }
+.drum-tools button { min-width:48px; min-height:38px; font-size:25px; padding:2px 12px; }
+.drum-tools button:disabled { opacity:.4; }
+.sorting-screen .feedback,.drum-screen .feedback { height:30px; min-height:30px; max-height:30px; padding:0 8px; line-height:1; }
+.sorting-card:focus-visible,.sorting-bin:focus-visible,.drum-pad:focus-visible { outline:3px solid #1687b9; outline-offset:3px; }
+@keyframes drum-bounce { 40%{ transform:translateY(4px) scale(.96); } }
+.drum-hit { animation:drum-bounce .16s ease-out; }
+@media (max-width:760px) and (orientation:portrait) {
+  .play-adventures > :last-child { width:calc(50% - 6px); }
+  .play-level-select { width:113px; font-size:11px; }
+  .sorting-game,.drum-game { gap:12px; }
+  .sorting-cards { gap:8px; min-height:72px; }
+  .sorting-card { padding:10px 6px; font-size:16px; border-radius:17px; }
+  .sorting-bins { gap:8px; min-height:135px; }
+  .sorting-bin { border-radius:19px; gap:10px; padding:9px 5px; }
+  .sorting-bin strong { font-size:14px; }
+  .basket-art { width:52px; height:38px; font-size:23px; }
+  .basket-last { font-size:10px; }
+  main[data-view='home'] .tile-wordSearch .tile-icon,main[data-view='home'] .tile-baskets .tile-icon,main[data-view='home'] .tile-syllableDrum .tile-icon { font-size:43px; }
+}
+@media (max-height:680px) and (orientation:portrait) {
+  .sorting-screen,.drum-screen { gap:5px; }
+  .play-level-badge { font-size:12px; }
+  .sorting-game,.drum-game { gap:9px; }
+  .sorting-cards { min-height:58px; }
+  .sorting-card { font-size:14px; padding:8px 4px; }
+  .sorting-bins { min-height:112px; }
+  .sorting-bin { gap:8px; padding:8px 4px; }
+  .sorting-bin strong { font-size:12px; }
+  .basket-art { width:43px; height:29px; font-size:19px; }
+  .sorting-pagination { height:25px; }
+  .sorting-pagination button { height:25px; min-height:25px; }
+  .drum-pad { width:115px; height:115px; border-width:6px; font-size:42px; }
+  .drum-audio { gap:12px; }
+  .drum-audio .listen { min-height:36px; padding:5px 16px; font-size:18px; }
+  .drum-beats { height:42px; gap:2px; }
+  .drum-count { font-size:23px; }
+  .drum-beat-dots { font-size:11px; letter-spacing:3px; }
+  .drum-tools button { min-height:32px; height:32px; font-size:22px; padding:0 10px; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .sorting-game { display:grid; grid-template-columns:1fr 1.4fr; grid-template-rows:16px 1fr 26px; gap:5px 15px; align-content:center; }
+  .sorting-game .play-level-badge { grid-column:1 / -1; font-size:11px; }
+  .sorting-cards { grid-column:1; grid-row:2; min-height:0; height:100%; gap:5px; }
+  .sorting-card { font-size:13px; padding:4px; border-radius:13px; }
+  .sorting-pagination { grid-column:1; grid-row:3; height:26px; }
+  .sorting-pagination button { height:26px; min-height:26px; }
+  .sorting-bins { grid-column:2; grid-row:2 / 4; min-height:0; height:100%; gap:6px; }
+  .sorting-bin { padding:6px 4px; gap:7px; border-radius:15px; }
+  .sorting-bin strong { font-size:12px; }
+  .basket-art { width:40px; height:25px; font-size:17px; }
+  .basket-last { font-size:10px; }
+  .drum-game { display:grid; grid-template-columns:1fr 130px 1fr; grid-template-rows:18px minmax(0,1fr); gap:8px 22px; align-content:center; }
+  .drum-game .play-level-badge { grid-column:1 / -1; font-size:11px; }
+  .drum-audio { grid-column:1; grid-row:2; flex-direction:column; gap:10px; }
+  .drum-audio .listen { min-height:35px; padding:5px 18px; }
+  .drum-pad { grid-column:2; grid-row:2; width:115px; height:115px; font-size:40px; border-width:6px; }
+  .drum-beats { grid-column:3; grid-row:2; align-self:start; height:52px; }
+  .drum-tools { grid-column:3; grid-row:2; align-self:end; justify-content:center; gap:7px; }
+  .drum-tools button { min-width:36px; height:31px; min-height:31px; padding:0 7px; font-size:21px; }
+  .sorting-screen .feedback,.drum-screen .feedback { height:26px; min-height:26px; max-height:26px; }
+  .sorting-screen .feedback-symbol,.drum-screen .feedback-symbol { font-size:21px; }
+  .play-adventures > :last-child { grid-column:auto; width:100%; }
+}
+@media (prefers-reduced-motion:reduce) { .drum-hit { animation:none; } .sorting-card.dragging,.sorting-bin.drop-hover { transform:none; } }

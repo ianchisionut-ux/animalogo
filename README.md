@@ -9,7 +9,7 @@ Aplicație educativă în română pentru desktop, telefon și tabletă, cu 36 d
 - Răspunsul corect produce feedback sonor și steluțe animate.
 - Ecranele de joc nu conțin instrucțiuni, saluturi sau încurajări scrise adresate copilului. Feedbackul vizibil folosește simboluri și animații; numele animalelor, onomatopeele și comenzile pentru adult sunt păstrate.
 - Jocul trece automat la runda următoare după 1,4 secunde. Nu există buton „Mai departe”.
-- Fiecare sesiune păstrează jocul ales. Animalele și pozițiile răspunsurilor se amestecă între runde. Jocurile sunt pe trei pagini fixe, câte cel mult patru carduri, fără scroll pe telefon.
+- Fiecare sesiune păstrează jocul ales. Animalele și pozițiile răspunsurilor se amestecă între runde. Jocurile sunt pe patru pagini fixe, câte cel mult patru carduri, fără scroll pe telefon.
 - Butonul „Oprește” este activ numai când se redă audio și oprește atât înregistrările, cât și semnalele sonore.
 - Jocurile, ecranul principal și progresul se adaptează la înălțimea ecranului. Catalogul animalelor poate fi derulat.
 - Panoul adultului este împărțit în taburi pentru setări, sunete și progres.
@@ -43,6 +43,8 @@ npm test
 npm run test:anagrams
 npm run test:sentences
 npm run test:advanced
+npm run test:play
+npm run test:search
 ```
 
 Testele de browser folosesc Playwright și Google Chrome instalat pe PC. Rulează `npm install` înaintea testelor pe un alt calculator. Sunt verificate dimensiunile 320×568, 360×640, 390×844, 412×915, 768×1024, 1366×768 și 844×390, feedbackul, trasarea, avansarea automată și salvarea progresului.
@@ -106,3 +108,37 @@ Adult → Jocuri → Nivel limbaj avansat alege cinci niveluri independente de a
 În Firul poveștii, pozițiile cronologiei sunt numerotate, iar textul pasului selectat este revăzut separat, câte un enunț odată. Piesele pot fi apăsate sau trase; ↶ retrage ultima piesă, iar ↺ golește ordinea introdusă. Banca arată două enunțuri pe pagină; ultima pagină se suprapune atunci când este necesar pentru a păstra cel puțin două variante active la vedere pe durata rundei.
 
 Nu se afișează o propoziție-model rezolvată sau o fotografie sugestivă. Tipul jocului și nivelul avansat rămân fixe în sesiune, sunt salvate în progres și sunt păstrate la repetarea sesiunii. Răspunsurile au feedback sonor și animat, iar runda corectă avansează automat în același joc.
+
+## Jocuri cu mecanici noi
+
+Pagina 4/4 din Jocuri include Cuvinte ascunse, Coșuri de cuvinte și Toba silabelor. Selectorul de dificultate din antetul acestei pagini (`play-level`) oferă cinci niveluri independente de celelalte jocuri. Nivelul ales este copiat în sesiune ca `playLevel`, rămâne fix între runde, este salvat în progres și este păstrat la repetarea sesiunii. Cardurile meniului rămân în ordine fixă.
+
+### Cuvinte ascunse
+
+Numele animalelor se găsesc prin trasarea unei linii în grila de litere. Sunt suportate tragerea cu degetul sau mouse-ul, alegerea celor două capete prin apăsare și selectarea de la tastatură. Diacriticele românești sunt păstrate în forma NFC.
+
+Cele cinci niveluri cresc dimensiunea grilei, lungimea și numărul cuvintelor, apoi adaugă direcții diagonale și sensuri inverse. Grila se adaptează grupei de animale alese; când aceasta nu are suficiente denumiri scurte, intervalul de lungimi este lărgit pentru a păstra cel puțin două ținte. Orice apariție validă a unui cuvânt, inclusiv una în sens invers, este acceptată. Nu este afișat un traseu-model înainte de găsirea cuvântului.
+
+### Coșuri de cuvinte
+
+Jocul include 15 seturi de sortare, câte trei pentru fiecare nivel. Piesele sunt apăsate sau trase în unul dintre cele trei coșuri; toate coșurile rămân alegeri reale pentru fiecare piesă.
+
+1. Animale, plante și obiecte.
+2. Persoane, animale și plante.
+3. Ființe, acțiuni și însușiri.
+4. Forme verbale la trecut, prezent și viitor.
+5. Conectori care exprimă cauză, consecință și contrast.
+
+Seturile de sortare formează o bază de limbaj independentă de filtrul grupelor de animale.
+
+### Toba silabelor
+
+Adultul pornește manual numele înregistrate în română. După ascultare, bătăile sunt introduse prin apăsarea tobei sau prin tasta Space. ↶ retrage ultima bătaie, iar ↺ golește numărul introdus. Apăsările au un sunet de percuție discret; răspunsul nu se verifică automat în timpul bătăilor.
+
+- Nivelurile 1–2: un nume de animal.
+- Nivelurile 3–4: două nume, cu numărul de silabe cumulat.
+- Nivelul 5: trei nume, cu numărul de silabe cumulat.
+
+Pot fi introduse cel mult 12 bătăi. Butonul ✓ verifică răspunsul; greșeala păstrează runda pentru corectare, iar răspunsul corect permite avansarea automată. Silabele sunt curatoriate pentru cele 36 de denumiri din aplicație, în `public/rhythm-data.js`; numărul nu este dedus automat prin simpla numărare a vocalelor și nu reprezintă o evaluare automată a pronunției copilului.
+
+Pronunțiile sunt incluse offline. Butonul Oprește, părăsirea jocului și dezactivarea sunetului anulează redarea în curs și fragmentele următoare. Filtrul grupelor de animale se aplică atât grilei de cuvinte, cât și tobei; selecția este adaptată lungimilor sau numărului de silabe disponibile în grupă.
